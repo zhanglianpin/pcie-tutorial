@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCIe 全栈交互式教程 · OSI 视角 × I2C 对标 × 实机验证</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>PCIe 全栈交互式教程</span>
+      <span class="brand-sub">OSI 全局视角 · I2C 横向对标 · vesta(04:00.0) &amp; ASIC-A 交叉验证</span>
+    </div>
+    <div class="topbar-right">
+      <div class="progress-wrap">
+        <span id="progress-text">学习进度 0/10 (0%)</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <button class="btn btn-sm btn-success" id="btn-open-term">💻 脱机 vesta 排障终端</button>
+      <button class="btn btn-sm" id="btn-theme">☀️ 浅色</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-section">
+        <div class="side-block-title">📚 课程路线（M0 – M9）</div>
+        <div class="side-block-hint">▶ <strong>顺序学看这里</strong>：按从易到难、从协议到排障的完整路径循序渐进。</div>
+        <nav class="module-nav" id="module-nav"></nav>
+      </div>
+      <div class="side-section side-section-divider">
+        <div class="side-block-title">🧭 全局坐标 Mini-Map（OSI ↔ PCIe ↔ I2C）</div>
+        <div class="side-block-hint">▶ <strong>全局视角看这里</strong>：实时高亮当前章节所处层级，防迷路；点击任意层可反向跳转。</div>
+        <div class="osi-minimap" id="osi-minimap"></div>
+      </div>
+    </aside>
+
+    <main class="main-scroll">
+      <div class="main-inner" id="main-content"></div>
+    </main>
+  </div>
+
+  <!-- 全局脱机 vesta 排障终端抽屉 -->
+  <div class="terminal-drawer" id="terminal-drawer">
+    <div class="terminal-shell">
+      <div class="term-topbar">
+        <div>
+          <strong>💻 脱机 vesta 只读排障终端（纯前端仿真 · 数据源于真实实机快照）</strong>
+        </div>
+        <button class="btn btn-sm btn-danger" id="term-close">✕ 关闭终端</button>
+      </div>
+      <div class="term-quickbar">
+        <button class="btn btn-xs quick-cmd" data-cmd="lspci -tv">lspci -tv</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="lspci -nn">lspci -nn</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="lspci -vvv -s 04:00.0">lspci -vvv 04:00.0</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="lspci -xxx -s 04:00.0">lspci -xxx 04:00.0</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="setpci -s 04:00.0 COMMAND.w">setpci COMMAND</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="lspci -vvv -s 00:03.0">lspci -vvv 00:03.0</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="lspci -vvv -s 02:00.0">lspci -vvv 02:00.0</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="cat /proc/interrupts">/proc/interrupts</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="cat /proc/iomem">/proc/iomem</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="busybox devmem 0x5e000008 32">devmem 0x5e000008</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="dmesg | grep 04:00.0">dmesg 04:00.0</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="cat /sys/bus/pci/devices/0000:04:00.0/aer_dev_correctable">AER CE</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="ls /sys/bus/pci/devices/0000:04:00.0">sysfs 04:00.0</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="lsmod">lsmod</button>
+        <button class="btn btn-xs quick-cmd" data-cmd="help">help</button>
+      </div>
+      <div class="term-body">
+        <div class="term-left">
+          <div class="term-output" id="term-output"></div>
+          <div class="term-input-row">
+            <span class="term-prompt">admin@vesta-sim:~$</span>
+            <input id="term-input" type="text" placeholder="输入命令（如 lspci -vvv -s 04:00.0 或 help）按回车执行..." autocomplete="off" />
+          </div>
+        </div>
+        <div class="term-right">
+          <div class="side-block-title">🎯 实战排障通关挑战（脱机取证）</div>
+          <div id="term-quests"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/vesta-snapshot.js"></script>
+  <script src="data/scenarios.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
